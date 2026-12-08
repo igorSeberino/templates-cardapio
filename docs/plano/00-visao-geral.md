@@ -1,20 +1,13 @@
 # Templates de cardápio · Plano
 
 Dono do produto: o solicitante (agência que apresenta o protótipo ao cliente).
-Estado: ver o [parecer do P1](parecer-P1.md) (R aceitos e abertos).
-Agente responsável por este plano: `product-owner` (mandasTeam). Pacote vigente: [P1 v1](pacote-P1.md).
+Estado: P1 aceito ([parecer do P1](parecer-P1.md)); P2 v1 aceito na rodada 2, T14 com ressalva ([parecer do P2](parecer-P2.md)).
+Agente responsável por este plano: `product-owner` (mandasTeam). Pacote vigente: [P2 v1](pacote-P2.md).
+Processo, mapa da documentação e rastreabilidade: [docs/sdd.md](../sdd.md).
 
-## 0. Hipótese (MVP)
+## 0. MVP
 
-H1: Para o dono de restaurante que avalia contratar um cardápio digital, que hoje não vê como o
-cliente na mesa faria e acompanharia o pedido, um protótipo navegável de ponta a ponta (cardápio →
-personalização → envio → acompanhamento com tempo de espera) faz ele entender e aprovar a proposta.
-Métrica: o cliente percorre a jornada inteira na apresentação, sem ajuda, e aprova seguir para o
-desenvolvimento real. Parada: se o cliente não entender o tempo de espera ou o status, revisar a
-tela de acompanhamento antes dos templates 2 e 3. *(Métrica e parada: decisão do agente, D9.)*
-
-Jornada: escolher template → montar o pedido (item, adicionais, observação) → enviar →
-acompanhar status e tempo de espera.
+Hipótese H1, métrica, parada, jornada crítica, corte e riscos: [docs/mvp.md](../mvp.md) (D11).
 
 ## 1. Fontes
 
@@ -22,13 +15,14 @@ acompanhar status e tempo de espera.
 |---|---|
 | F1 · pedido do solicitante na sessão de abertura do projeto | R1–R12 |
 | F2 · respostas do solicitante às perguntas de esclarecimento | R13, R14, R15, R16 |
+| F3 · mensagem do dono do produto na sessão de revisão: "Faça uma revisão, agora usando os agentes da maneira correta. Melhore a documentação primeiramente, foi a primeira coisa que achei fraca no projeto. Não tem sequer um README. Cade o documento de MVP? E o SDD? Só tem docs/plano." | R17–R21 |
 
 ## 2. Requisitos
 
 | R | Trecho literal (fonte) | Onde é atendido |
 |---|---|---|
 | R1 | "protótipo apresentável ao cliente de um cardápio digital" (F1) | T2 · T3 · T4 · T5 |
-| R2 | "que será hospedado" (F1) | T6 |
+| R2 | "que será hospedado" (F1) | T6 · T14 |
 | R3 | "opção de escolher entre três templates de cardápio para visualização" (F1) | T2 · spec 001 |
 | R4 | "vamos nos preocupar apenas com o primeiro por enquanto" (F1) | T2 (US1.3) · Fora do escopo |
 | R5 | "O template será de uma hamburgueria fictícia" (F1) | T1 · T3 |
@@ -39,10 +33,15 @@ acompanhar status e tempo de espera.
 | R10 | "tempo médio de espera (cada item já tem programado quanto tempo leva mais ou menos, o que vai somando no tempo de espera global do restaurante, informando à cada cliente o tempo de espera real do seu pedido)" (F1) | T4 · spec 003 US2 |
 | R11 | "resposta real do estado do pedido (enviado, preparando, etc..)" (F1) | T4 · spec 003 US3 |
 | R12 | "No protótipo tudo isso fica simulado, apenas para visualização" (F1) | D2 · T4 |
-| R13 | "Crie um AGENTS.md, pois utilizarei também o Codex" (F1) | T7 |
-| R14 | "Utilize https://github.com/mandasTeam/product-owner para iniciar, documentar e orquestrar o projeto com o restante dos agentes do mandasteam, utilizando SDD e o MVP do produto" (F1) + repositórios `frontend-autoral`, `devops-agent`, `qa-agent`, `frontend-code` (F2) | este plano · `specs/` · T7 |
-| R15 | Hospedagem: "GitHub Pages" (F2) | T6 |
+| R13 | "Crie um AGENTS.md, pois utilizarei também o Codex" (F1) | T7 · T11 |
+| R14 | "Utilize https://github.com/mandasTeam/product-owner para iniciar, documentar e orquestrar o projeto com o restante dos agentes do mandasteam, utilizando SDD e o MVP do produto" (F1) + repositórios `frontend-autoral`, `devops-agent`, `qa-agent`, `frontend-code` (F2) | este plano · `specs/` · T7 · T8 · T9 · T11 |
+| R15 | Hospedagem: "GitHub Pages" (F2) | T6 · T14 |
 | R16 | Contexto do pedido: "Mesa (QR code)" (F2) | T3 (US1.4) · D4 |
+| R17 | "Não tem sequer um README." (F3) | T10 · D13 |
+| R18 | "Cade o documento de MVP?" (F3) | T8 · D11 |
+| R19 | "E o SDD? Só tem docs/plano." (F3) | T9 · D12 · D14 |
+| R20 | "Faça uma revisão" · "Melhore a documentação primeiramente, foi a primeira coisa que achei fraca no projeto." (F3) | T8–T14 · D15 · D16 |
+| R21 | "agora usando os agentes da maneira correta" (F3) | D17 · T13 · pacote P2 |
 
 ## 3. Decisões
 
@@ -56,8 +55,16 @@ acompanhar status e tempo de espera.
 | D6 | Etapas do pedido: Enviado → Confirmado pela cozinha → Preparando → Pronto → Entregue na mesa | agente | R11 cita "enviado, preparando, etc." | — |
 | D7 | Templates 2 e 3 aparecem no seletor como "em breve", não clicáveis | agente | R3 pede a escolha entre três; R4 limita a construção ao primeiro | esconder os dois |
 | D8 | Nome, cardápio, preços e tempos de preparo são fictícios e ficam num único arquivo de dados do template | agente | R5; o cliente real troca só esse arquivo | — |
-| D9 | Métrica e parada da H1 | agente | o solicitante não deu métrica; é barata de reverter | — |
+| D9 | Métrica, medição e parada da H1 (em [docs/mvp.md](../mvp.md)) | agente | o solicitante não deu métrica; é barata de reverter | — |
 | D10 | Direção de arte própria do template no `DESIGN.md`, feita pelo `frontend-autoral` | agente | R1 "apresentável"; o fluxo do mandasTeam põe a aparência com o `frontend-autoral` | — |
+| D11 | O MVP mora em `docs/mvp.md`, escrito pelo `product-owner`; a hipótese sai do §0 deste plano, que passa a apontar para lá | agente | R18; fonte única: hipótese em dois lugares diverge | manter no §0 e copiar para o documento |
+| D12 | O processo SDD mora em `docs/sdd.md`, escrito pelo `product-owner`: ciclo, mapa da documentação, ids e rastreabilidade, comandos de conferência. As seções "Onde mora cada decisão" e "Fluxo de trabalho" do `AGENTS.md` passam a apontar para lá | agente | R19; o `AGENTS.md` e o documento novo diriam a mesma coisa | arquivo de "constituição" separado; manter o fluxo nos dois |
+| D13 | `README.md` na raiz: o que é o protótipo, URL publicada, o que é simulado, como rodar e onde está a documentação. Os comandos passam a morar no README; o `AGENTS.md` aponta para eles. Escrito pelo executor que o DevOps indicar | agente | R17; o README é a entrada de quem chega ao repositório, e comando em dois arquivos diverge | README com o processo ou as decisões (já moram em `docs/sdd.md` e neste plano) |
+| D14 | O índice da documentação é o §1 de `docs/sdd.md`; não há `docs/README.md` | agente | R19 ("Só tem docs/plano"); um índice só | um índice em `docs/README.md` e outro no README da raiz |
+| D15 | O termo do produto é "comanda" (como na tela e nos testes); a spec 002 deixa de dizer "sacola" | agente | R20: a spec dizia "sacola", a tela e os testes "comanda" (`src/telas.test.tsx`: "Sua comanda está vazia") | renomear a tela para "sacola" |
+| D16 | O P2 cobre só a documentação; revisão de código, testes e design fica para depois do aceite do P2 | agente | R20 "documentação primeiramente" | revisar tudo no mesmo pacote |
+| D17 | Autoria no P2: o `product-owner` escreve os artefatos de produto (plano, specs, `docs/mvp.md`, `docs/sdd.md`) e os entrega prontos no pacote; README, `AGENTS.md`, verificação e publicação vão ao DevOps, que distribui; o `qa` verifica o que outro agente escreveu | agente | R21; no P1 a T7 tinha dois responsáveis ("`product-owner` + `devops`") e o README foi escrito e desfeito fora de tarefa | o PO escrever o README |
+| D18 | Pacote, relatório e parecer aceitos são registros e não são reescritos; correção entra no pacote seguinte e cita o item | agente | R20: reescrever o P1 apagaria a evidência do aceite | corrigir o P1 no lugar |
 
 ## 4. Fora do escopo
 
@@ -69,6 +76,13 @@ acompanhar status e tempo de espera.
 - Delivery e retirada — R16 fixou mesa.
 - Vários idiomas, modo escuro, PWA instalável, analytics — nenhum R pede.
 - Domínio próprio — R15 fixou GitHub Pages.
+- Revisão de código, testes e design no P2 — D16; entra num pacote seguinte se o dono confirmar.
+- `docs/README.md` ou outro índice além do §1 de `docs/sdd.md` — D14.
+- Site de documentação (MkDocs, Docusaurus, wiki do GitHub) — nenhum R pede; markdown no repositório basta.
+- No README: selos, GIF ou capturas de tela, licença, guia de contribuição, changelog — nenhum R pede; o repositório é de um protótipo de agência.
+- Corrigir os achados do auditor em `.agents/`, `.claude/skills/` e `.codex/` — são cópias geradas dos repositórios mandasTeam ("Gerado por … Não edite"); a correção é no repositório de origem.
+- Unificar `.agents/skills` e `.claude/skills` — R13: Codex e Claude Code leem pastas diferentes.
+- Reescrever pacote, relatório ou parecer do P1 — D18.
 
 ## 5. Tarefas
 
@@ -81,13 +95,23 @@ acompanhar status e tempo de espera.
 | T5 | Verificação: testes dos critérios e gates (testes, tipos, build, e2e, acessibilidade) | R1 | `qa` | T2, T3, T4 |
 | T6 | CI e publicação no GitHub Pages | R2, R15, D1 | `devops` | T5 |
 | T7 | `AGENTS.md` para Codex e demais agentes, apontando para este plano e o fluxo do mandasTeam | R13, R14 | `product-owner` + `devops` | — |
+| T8 | Documento de MVP (`docs/mvp.md`) e §0 do plano apontando para ele | R14, R18, D11 | `product-owner` (entregue no P2) | — |
+| T9 | Documento do processo SDD (`docs/sdd.md`) | R14, R19, R20, D12, D14 | `product-owner` (entregue no P2) | — |
+| T10 | `README.md` | R17, D13 | DevOps distribui | T8, T9 |
+| T11 | `AGENTS.md` revisado: caminhos das fichas, processo e comandos apontando para a fonte única | R13, R14, R20, D12, D13 | DevOps distribui | T9, T10 |
+| T12 | Spec 002 com o termo "comanda" | R20, D15 | `product-owner` (entregue no P2) | — |
+| T13 | Verificação da documentação: links, rastreabilidade, auditor, gates | R20, R21, D17 | `qa`, pelo DevOps | T10, T11 |
+| T14 | Evidência de que a URL publicada abre o seletor (ressalva do parecer do P1) | R2, R15, R20 | `devops` | — |
 
-Grafo: `T1 → {T2, T3} → T4 → T5 → T6`; `T7` independente.
+Grafo: `T1 → {T2, T3} → T4 → T5 → T6`; `T7` independente (P1, aceitas).
+P2: `{T8, T9} → T10 → T11 → T13`; `T12` e `T14` independentes.
 
-Critérios de aceite: nas specs (`specs/00x-*/spec.md`, ids `US`) e no [pacote P1](pacote-P1.md) (ids `T`).
+Critérios de aceite: nas specs (`specs/00x-*/spec.md`, ids `US`) e nos pacotes [P1](pacote-P1.md) e [P2](pacote-P2.md) (ids `T`).
 
 ## 6. Pronto
 
 - [x] `npm run check` → testes, tipos e build sem erro
 - [x] `npm run test:e2e` → jornada completa passando
-- [ ] URL do GitHub Pages abre o seletor e a jornada roda no celular (390 px)
+- [ ] URL do GitHub Pages abre o seletor e a jornada roda no celular (390 px) — T14
+- [ ] Comando de rastreabilidade de `docs/sdd.md` §4 → última linha termina em `sem teste: 0` — T13
+- [ ] Comando de links de `docs/sdd.md` §4 → `links quebrados: 0` — T13

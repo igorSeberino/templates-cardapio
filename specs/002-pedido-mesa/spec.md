@@ -1,5 +1,5 @@
 # 002 · Cardápio e pedido na mesa (template 1 · hamburgueria)
-Atende: R5, R6, R7, R8, R16, D4, D8 · Plano: docs/plano/00-visao-geral.md
+Atende: R5, R6, R7, R8, R16, D4, D8, D15 · Plano: docs/plano/00-visao-geral.md
 
 ## Histórias
 
@@ -25,15 +25,15 @@ Teste independente: personalizar um lanche e conferir o preço.
 ### US3 · Revisar e enviar o pedido (P1)
 Teste independente: montar um pedido com dois itens e enviar.
 
-- US3.1 — Dado itens adicionados, então a sacola mostra cada item com quantidade, adicionais, observação e subtotal, e o total do pedido.
-- US3.2 — Quando o cliente remove um item ou muda a quantidade na sacola, então o total é recalculado.
-- US3.3 — Então a sacola mostra a estimativa de espera do pedido antes de enviar (regra da spec 003, US2).
+- US3.1 — Dado itens adicionados, então a comanda mostra cada item com quantidade, adicionais, observação e subtotal, e o total do pedido.
+- US3.2 — Quando o cliente remove um item ou muda a quantidade na comanda, então o total é recalculado.
+- US3.3 — Então a comanda mostra a estimativa de espera do pedido antes de enviar (regra da spec 003, US2).
 - US3.4 — Quando o cliente envia, então o pedido recebe um número e abre o acompanhamento (spec 003).
-- US3.5 — Se a sacola está vazia, então o envio não está disponível e a sacola diz que está vazia.
+- US3.5 — Se a comanda está vazia, então o envio não está disponível e a comanda diz que está vazia.
 
 ## Casos de borda
 - Observação com 141 caracteres → não é aceita além de 140.
-- Mesmo item com adicionais diferentes → linhas separadas na sacola.
+- Mesmo item com adicionais diferentes → linhas separadas na comanda.
 - Mesmo item com os mesmos adicionais e a mesma observação → soma na mesma linha.
 
 ## Entidades
@@ -41,6 +41,7 @@ Teste independente: montar um pedido com dois itens e enviar.
 - Adicional: nome, preço, tempo extra de preparo (min).
 - Item do pedido: item, adicionais escolhidos, quantidade, observação.
 - Pedido: número, mesa, itens, total, hora de envio.
+- Comanda: os itens do pedido antes do envio, com o total. É o termo do produto; "sacola" é sinônimo e não se usa (D15).
 
 ## Sucesso
 - Um cliente monta e envia um lanche personalizado em até 6 toques a partir do cardápio.
