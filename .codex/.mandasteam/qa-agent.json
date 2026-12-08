@@ -1,0 +1,19 @@
+{
+  "origem": "mandasTeam/qa-agent",
+  "plataforma": "codex",
+  "arquivos": {
+    ".agents/skills/qa/SKILL.md": "aa5ee554c49c1a9f45e8b6d8f3d49fe95b3cec1887db4b10219915047c66d53e",
+    ".agents/skills/qa/agente.md": "19520373a59aef1f0918445081fd244fbff4e8222196a828064f0bf3817b86ec",
+    ".agents/skills/qa/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/qa/references/backend.md": "0e734aaa23a9033ba337121de772f5d0922bc1bf880ba62df3fdc96f16be8dcc",
+    ".agents/skills/qa/references/frontend.md": "03c9d80ca784542b61b024574e1a7894dcf6c8df50d22b95e372d4749eb525c8",
+    ".agents/skills/qa/references/gates.md": "e07346bebd9eba3b9f61bc053ef766c54f59efc2dfb75bfeeadf8f0a2b837dc1",
+    ".agents/skills/qa/references/nao-funcionais.md": "935cca9441d9e0a87bab2ca8ca4e95619acf48d42a82bd094d122991ec1bda91",
+    ".agents/skills/qa/references/tecnicas.md": "f1bbe2d6cc5c34150aa1b8a1953ccc4ff56282b5ff579951fb7301fcdbb43918",
+    ".agents/skills/qa/scripts/_comum.py": "d2c81e43ed1f983b0f5a21b58aa309ea33158816da950ce3533b0cb8e38c779f",
+    ".agents/skills/qa/scripts/cobertura_diff.py": "995eb00494cb935947c9c1173d7bb38582b7245aee5088e449acab87b41dc388",
+    ".agents/skills/qa/scripts/farejar_testes.py": "bc50032b597feb932d5e1fa69c8bd6be503ec6039b33b98db9e5c635f62bd12b",
+    ".agents/skills/qa/scripts/mutacao_diff.py": "727a0269a8665bc5135bbffe822032b08bdae717f58048530be3c8bd1b5d1748",
+    ".codex/agents/qa.toml": "4dfdace560cef26e3225bef0b760d6bf7a5f7949535871d6ffac6123abbf66da"
+  }
+}

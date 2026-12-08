@@ -1,0 +1,19 @@
+{
+  "origem": "mandasTeam/devops-agent",
+  "plataforma": "codex",
+  "arquivos": {
+    ".agents/skills/devops-ci-cd/SKILL.md": "479c5e1e1d3a995d9ff9cfabdeca02d002def1ad98a03a759c73dc85def99c9b",
+    ".agents/skills/devops-ci-cd/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/devops-infrastructure/SKILL.md": "c2c2fc4876183aba6804c89652f6743145f4bbf7b07ed70588b3bd975a4bfb46",
+    ".agents/skills/devops-infrastructure/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/devops-observability/SKILL.md": "f0d9e17b5bd8cd9f0f78daa0d0f6ba9588a5c898d77d685ba75b5d4803ae74f8",
+    ".agents/skills/devops-observability/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/devops-operational-security/SKILL.md": "320f739d78d2154724a2f707c1bedc306bf775f7bcd84966a400e4ec88cc84bb",
+    ".agents/skills/devops-operational-security/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/devops-release/SKILL.md": "2bab3e1ca7dd026b3c071ba3616719907485d413fc88f539b6f109aa3dfff6ea",
+    ".agents/skills/devops-release/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/devops-workflow/SKILL.md": "8048d9cefca7264152670055487506c644f61bbe5e93cb0aaab4a69e82b624c3",
+    ".agents/skills/devops-workflow/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".codex/agents/devops.toml": "789296296cd369519502aaef67a309c455e1b932aafa6b9c351384176f53b513"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "origem": "mandasTeam/product-owner",
+  "plataforma": "codex",
+  "arquivos": {
+    ".agents/skills/po-aceite/SKILL.md": "1c9a6523d1cb5957297f07d4b0d0e439d75c8e341975557b42fdfb60c9c9e840",
+    ".agents/skills/po-aceite/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/po-descoberta/SKILL.md": "a0aa282b0cf9c8ddc130e2ad1175e921c50c98d91212f9fdf372ccba8c999b25",
+    ".agents/skills/po-descoberta/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/po-descoberta/references/mvp.md": "1364d9b99b8cedcc52ff7086d6d7766b8495924dc3be016b4c7725a68dd5f68b",
+    ".agents/skills/po-escopo/SKILL.md": "d0b4ff1997ad74838a276e83c252786fb8ad5ee3c3dc843c251fa3b0f72d29d0",
+    ".agents/skills/po-escopo/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/po-escopo/references/catalogo-de-lixo.md": "92dccc4c558fe05eabb144043c73ded4acd989cac0bd35ebff4cb95a18ecd5a8",
+    ".agents/skills/po-escopo/references/modelos.md": "3a037dc94f55f07574d9b83912300f73820cce17dce561eb3727f072f59edda0",
+    ".agents/skills/po-escopo/references/sdd.md": "d40e38ead006a2b65328c192fd1f3900fb21c1e6f7833d901af3d6f2beb85f12",
+    ".agents/skills/po-escopo/scripts/auditar_escopo.py": "b55bf26f9f9400be6cfc7e8495c362bf9edf2a37df28cac3aa384f779bce351e",
+    ".agents/skills/po-mudanca/SKILL.md": "9035b6687547ba84514206f6056c5375bfa4ca1ee5fe71d7f896d03980e988aa",
+    ".agents/skills/po-mudanca/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".codex/agents/product-owner.toml": "8bc9dbc6b714bda201ba65611c74cece1790bf0c842916977659cf45d50369ae"
+  }
+}

@@ -1,0 +1,3 @@
+# Gerado por tools/instalar.py: a skill so entra pelo agente que a usa, nao por escolha implicita.
+policy:
+  allow_implicit_invocation: false

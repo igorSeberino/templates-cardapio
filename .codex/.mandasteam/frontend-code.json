@@ -1,0 +1,21 @@
+{
+  "origem": "mandasTeam/frontend-code",
+  "plataforma": "codex",
+  "arquivos": {
+    ".agents/skills/frontend-architecture/SKILL.md": "99d0d7082578839aa22ccf0f14d23f9660189ef136afbf850e886f1387353f5c",
+    ".agents/skills/frontend-architecture/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/motion-implementation/SKILL.md": "94b516fc7270d52d62d6495156539ddbe5a8b1e7b013c478622468b38b7f2a51",
+    ".agents/skills/motion-implementation/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/nextjs-app-router/SKILL.md": "2b1684442e378dbe7a54eb1fb3db514fe9a98fd1f50c6c8f5c7f26faa9eef103",
+    ".agents/skills/nextjs-app-router/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/quality-verification/SKILL.md": "bd7d2af4d992c61fbd102047b2179ad2453e7a360ba751f9ce0e706b1d5e7c8b",
+    ".agents/skills/quality-verification/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/react-implementation/SKILL.md": "c60426bfa4e382154def7233407332523312fff636f6dba6e811a0b2757c6271",
+    ".agents/skills/react-implementation/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/typescript-frontend/SKILL.md": "49b55ebcdeee6534cd8e342cbc45b63af3f8055cf14ef9c5563f3d1d56208ea9",
+    ".agents/skills/typescript-frontend/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".agents/skills/vite-react-spa/SKILL.md": "c7d190533d3ba069b1b4c1197c15ff20e9d83ef1286b0cd9dbbcc84c71022c25",
+    ".agents/skills/vite-react-spa/agents/openai.yaml": "5485e4290927e1e98256ccfb4a03851764d6f6008db47eb451929acf42432610",
+    ".codex/agents/frontend-code.toml": "93dcb743282037f835ba57f87702ccdfd84e846908fbb3f253fe7acddce1fee9"
+  }
+}

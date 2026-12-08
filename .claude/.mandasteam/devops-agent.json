@@ -1,0 +1,13 @@
+{
+  "origem": "mandasTeam/devops-agent",
+  "plataforma": "claude",
+  "arquivos": {
+    ".claude/agents/devops.md": "66d299b48d696115b625befbf159993daff647656c2f2c4f6c4db2b28244e021",
+    ".claude/skills/devops-ci-cd/SKILL.md": "1f754abfbd168f7ddf2e9f5cf5af5632a4cf55301754afffbe96e070e1e7a7de",
+    ".claude/skills/devops-infrastructure/SKILL.md": "aee2e491b9d61e8b8834040d5e5046c1af91ad524a7ccd58861cf7a50b509f54",
+    ".claude/skills/devops-observability/SKILL.md": "2f076c6890a25a74e7b318e55a9ec258b0c6c29f3225159393f4a4953bb1845a",
+    ".claude/skills/devops-operational-security/SKILL.md": "adeb11d1334a01f05076c400cd598fe3e3523927418ee2fd96d7d2a87664ea6f",
+    ".claude/skills/devops-release/SKILL.md": "cf18f8089f60f7384b21632c430719e9b6748746c18bf9dc8623268c1fc53d3b",
+    ".claude/skills/devops-workflow/SKILL.md": "0b2e2b9be0c715d897333bb74aed877cc8a9513ad2ba1caa386e9f9228e7d9d1"
+  }
+}
