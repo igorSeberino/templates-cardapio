@@ -1,0 +1,208 @@
+/* Base comum e seletor de templates (DESIGN.md §5–§7, §11.1). */
+:root {
+  --rejunte: #e9ece4;
+  --comanda: #fbfbf8;
+  --azulejo: #14453a;
+  --tinta: #1d1c18;
+  --apoio: #55574f;
+  --mostarda: #f0b23a;
+  --brasa: #a3341b;
+  --linha: #c9cdc2;
+
+  --fonte-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --fonte-texto: 'Libre Franklin', system-ui, sans-serif;
+  --t-40: 2.5rem;
+  --t-28: 1.75rem;
+  --t-20: 1.25rem;
+  --t-16: 1rem;
+  --t-14: 0.875rem;
+
+  --e-4: 4px;
+  --e-8: 8px;
+  --e-12: 12px;
+  --e-16: 16px;
+  --e-24: 24px;
+  --e-32: 32px;
+  --e-48: 48px;
+  --margem: 20px;
+
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html,
+body {
+  background: var(--rejunte);
+  color: var(--tinta);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: var(--t-16);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.sem-rolagem {
+  overflow: hidden;
+}
+
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azulejo);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Seletor de templates ---------- */
+.seletor {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--e-48) var(--margem);
+}
+
+@media (min-width: 1024px) {
+  /* Três modelos só: a lista fica no centro da tela, sem um vão embaixo. */
+  .seletor {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+  }
+}
+
+.seletor__titulo {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: var(--t-28);
+  line-height: 1.05;
+  color: var(--azulejo);
+}
+
+.seletor__apoio {
+  margin-top: var(--e-12);
+  color: var(--apoio);
+  max-width: 46ch;
+}
+
+.seletor__lista {
+  margin-top: var(--e-32);
+  display: grid;
+  gap: var(--e-12);
+}
+
+.modelo {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  align-items: center;
+  gap: var(--e-16);
+  padding: var(--e-12);
+  background: var(--comanda);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  text-decoration: none;
+  min-height: 96px;
+}
+
+a.modelo:hover {
+  border-color: var(--azulejo);
+}
+
+.modelo--indisponivel {
+  background: transparent;
+  color: var(--apoio);
+}
+
+.previa {
+  width: 96px;
+  height: 72px;
+  display: block;
+}
+
+.modelo__texto {
+  display: grid;
+}
+
+.modelo__nome {
+  font-weight: 700;
+  font-size: var(--t-20);
+}
+
+.modelo__tipo {
+  color: var(--apoio);
+  font-size: var(--t-14);
+}
+
+.modelo__acao {
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--mostarda);
+  padding: var(--e-8) var(--e-16);
+  border-radius: 6px;
+}
+
+.selo {
+  font-size: var(--t-14);
+  font-weight: 700;
+  color: var(--apoio);
+  border: 1px solid var(--apoio);
+  padding: 2px var(--e-8);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .modelo {
+    grid-template-columns: 72px 1fr;
+  }
+  .previa {
+    width: 72px;
+    height: 54px;
+  }
+  .modelo__acao,
+  .selo {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

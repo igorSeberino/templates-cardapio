@@ -1,0 +1,768 @@
+/* Template 1 · Chapa 41 (DESIGN.md). Tokens em src/base.css. */
+
+.chapa41 {
+  min-height: 100svh;
+  padding-bottom: 96px;
+}
+
+/* ---------- Barra de azulejo ---------- */
+.barra {
+  background: var(--azulejo);
+  color: var(--comanda);
+  padding: var(--e-12) var(--margem) var(--e-16);
+}
+
+.barra__voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-4);
+  font-size: var(--t-14);
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.barra__voltar:hover {
+  text-decoration: underline;
+}
+
+.barra__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-16);
+  max-width: 944px;
+}
+
+.barra :focus-visible {
+  outline-color: var(--mostarda);
+}
+
+.marca {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: var(--t-40);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* Selo da mesa: pedacinho de comanda (assinatura, versão sutil). */
+.selo-mesa {
+  background: var(--comanda);
+  color: var(--tinta);
+  font-weight: 700;
+  padding: var(--e-4) var(--e-12) var(--e-8);
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 90% 100%, 80% 82%, 70% 100%, 60% 82%, 50% 100%, 40% 82%, 30% 100%, 20% 82%, 10% 100%, 0 82%);
+}
+
+/* ---------- Abas de categoria ---------- */
+.abas {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: var(--e-8);
+  overflow-x: auto;
+  padding: var(--e-8) var(--margem);
+  background: var(--rejunte);
+  border-bottom: 1px solid var(--linha);
+  scrollbar-width: none;
+}
+
+.aba {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--e-12);
+  background: none;
+  border: 0;
+  font-weight: 700;
+  color: var(--azulejo);
+  cursor: pointer;
+}
+
+/* ---------- Palco: cardápio + comanda ---------- */
+.palco {
+  padding: 0 var(--margem);
+}
+
+.cardapio {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.categoria {
+  padding-top: var(--e-32);
+  scroll-margin-top: 60px;
+}
+
+.categoria__titulo {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: var(--t-28);
+  line-height: 1.1;
+  color: var(--azulejo);
+  margin-bottom: var(--e-8);
+}
+
+.itens li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: var(--e-12);
+  align-items: start;
+  width: 100%;
+  padding: var(--e-16) 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item__desenho {
+  width: 72px;
+  height: 54px;
+}
+
+.item__texto {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.item__nome {
+  font-weight: 700;
+}
+
+.item__descricao {
+  color: var(--apoio);
+  font-size: var(--t-14);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.item__valores {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.item__preco {
+  font-weight: 700;
+}
+
+.item__tempo {
+  color: var(--apoio);
+  font-size: var(--t-14);
+}
+
+@media (hover: hover) {
+  .item:hover .item__nome {
+    text-decoration: underline;
+  }
+}
+
+/* ---------- Botões ---------- */
+.botao-principal,
+.botao-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-8);
+  min-height: 48px;
+  padding: 0 var(--e-24);
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 120ms var(--curva);
+}
+
+.botao-principal {
+  background: var(--mostarda);
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+}
+
+.botao-secundario {
+  background: var(--comanda);
+  color: var(--azulejo);
+  border: 2px solid var(--azulejo);
+}
+
+.botao-principal:active:not(:disabled),
+.botao-secundario:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.botao-principal:disabled {
+  background: var(--linha);
+  border-color: var(--linha);
+  color: var(--apoio);
+  cursor: not-allowed;
+}
+
+.botao-largo {
+  width: 100%;
+}
+
+.botao-icone {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.botao-icone:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.botao-texto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-4);
+  min-height: 44px;
+  padding: 0 var(--e-8);
+  background: none;
+  border: 0;
+  color: var(--azulejo);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.botao-texto:disabled {
+  color: var(--apoio);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+/* ---------- Folha do item ---------- */
+.veu {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgb(29 28 24 / 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.folha {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 92svh;
+  overflow-y: auto;
+  background: var(--comanda);
+  border-radius: 16px 16px 0 0;
+  padding: var(--e-16) var(--margem) 0;
+  box-shadow: 0 -8px 24px rgb(29 28 24 / 0.2); /* taste-skill-ignore: gaveta flutuante */
+}
+
+.folha:focus {
+  outline: none;
+}
+
+.folha__fechar {
+  position: absolute;
+  top: var(--e-8);
+  right: var(--e-8);
+}
+
+.folha__desenho {
+  display: block;
+  width: 200px;
+  height: 150px;
+  margin: 0 auto var(--e-8);
+}
+
+.folha__desenho [data-camada] {
+  transform-box: fill-box;
+}
+
+.folha__titulo {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: var(--t-28);
+  line-height: 1.1;
+}
+
+.folha__descricao {
+  margin-top: var(--e-4);
+  color: var(--apoio);
+}
+
+.folha__meta {
+  margin-top: var(--e-8);
+  display: flex;
+  gap: var(--e-16);
+  font-weight: 700;
+}
+
+.folha__meta span + span {
+  color: var(--apoio);
+  font-weight: 400;
+}
+
+.grupo {
+  margin: var(--e-24) 0 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--e-4);
+}
+
+.grupo__titulo {
+  font-weight: 700;
+  font-size: var(--t-20);
+  font-family: var(--fonte-display);
+  color: var(--azulejo);
+  padding: 0;
+  margin-bottom: var(--e-4);
+}
+
+.opcao {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: var(--e-12);
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.opcao input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--azulejo);
+  margin: 0;
+}
+
+.opcao__preco {
+  color: var(--apoio);
+  font-variant-numeric: tabular-nums;
+}
+
+.sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-8);
+  margin-bottom: var(--e-8);
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 var(--e-12);
+  border: 1px solid var(--azulejo);
+  border-radius: 6px;
+  background: none;
+  color: var(--azulejo);
+  cursor: pointer;
+}
+
+.campo {
+  width: 100%;
+  padding: var(--e-8) var(--e-12);
+  border: 1px solid var(--apoio);
+  border-radius: 6px;
+  background: #fff;
+  resize: vertical;
+}
+
+.contador {
+  font-size: var(--t-14);
+  color: var(--apoio);
+}
+
+.folha__acoes {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: var(--e-12);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--e-24);
+  padding: var(--e-12) 0 var(--e-16);
+  background: var(--comanda);
+  border-top: 1px solid var(--linha);
+}
+
+.quantidade {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--apoio);
+  border-radius: 6px;
+}
+
+.quantidade output,
+.quantidade > span {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 700;
+}
+
+.quantidade--pequena .botao-icone {
+  width: 44px;
+  height: 40px;
+}
+
+/* ---------- Comanda (assinatura) ---------- */
+.comanda {
+  background: var(--comanda);
+  padding: var(--e-16) var(--e-16) var(--e-32);
+  /* Picote inferior da comanda de papel. */
+  --dente: 10px;
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(100% - var(--dente)),
+    95% 100%, 90% calc(100% - var(--dente)), 85% 100%, 80% calc(100% - var(--dente)), 75% 100%,
+    70% calc(100% - var(--dente)), 65% 100%, 60% calc(100% - var(--dente)), 55% 100%,
+    50% calc(100% - var(--dente)), 45% 100%, 40% calc(100% - var(--dente)), 35% 100%,
+    30% calc(100% - var(--dente)), 25% 100%, 20% calc(100% - var(--dente)), 15% 100%,
+    10% calc(100% - var(--dente)), 5% 100%, 0 calc(100% - var(--dente))
+  );
+}
+
+.comanda__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px dashed var(--linha);
+  padding-bottom: var(--e-8);
+}
+
+.comanda__titulo {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: var(--t-20);
+  color: var(--azulejo);
+}
+
+.comanda__vazia {
+  padding: var(--e-24) 0;
+  color: var(--apoio);
+}
+
+.linha {
+  padding: var(--e-12) 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.linha__cabeca {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e-12);
+  font-weight: 700;
+}
+
+.linha__detalhe {
+  font-size: var(--t-14);
+  color: var(--apoio);
+  overflow-wrap: anywhere;
+}
+
+.linha__obs {
+  font-style: italic;
+}
+
+.linha__acoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--e-8);
+}
+
+.comanda__rodape {
+  display: grid;
+  gap: var(--e-12);
+  padding-top: var(--e-16);
+}
+
+.comanda__total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: var(--t-20);
+}
+
+.comanda__espera {
+  color: var(--apoio);
+}
+
+.comanda__espera strong {
+  color: var(--tinta);
+}
+
+/* Celular: a comanda é uma gaveta que sobe; desktop: coluna fixa ao lado (DESIGN.md §7). */
+.lado {
+  display: none;
+}
+
+.lado--aberto {
+  display: block;
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  max-height: 88svh;
+  overflow-y: auto;
+  padding: var(--e-8) var(--e-8) 0;
+  background: rgb(29 28 24 / 0.5);
+  box-shadow: 0 -8px 24px rgb(29 28 24 / 0.2); /* taste-skill-ignore: gaveta flutuante */
+}
+
+.barra-comanda {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  padding: var(--e-12) var(--margem) var(--e-16);
+  background: var(--rejunte);
+  box-shadow: 0 -4px 16px rgb(29 28 24 / 0.15); /* taste-skill-ignore: barra fixa */
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  /* Barra e abas no eixo da coluna do cardápio (560 px). */
+  .barra,
+  .abas {
+    padding-inline: max(var(--margem), calc((100% - 560px) / 2));
+  }
+}
+
+@media (min-width: 1024px) {
+  .palco {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) 360px;
+    justify-content: center;
+    gap: var(--e-48);
+  }
+
+  .cardapio {
+    margin: 0;
+  }
+
+  .lado,
+  .lado--aberto {
+    display: block;
+    position: sticky;
+    top: 76px;
+    align-self: start;
+    max-height: none;
+    padding: var(--e-32) 0 0;
+    background: none;
+    box-shadow: none; /* taste-skill-ignore: remove a sombra da gaveta no desktop */
+    inset: auto;
+  }
+
+  .so-celular {
+    display: none;
+  }
+
+  /* Barra, abas e palco no mesmo eixo: 560 + 48 + 360 = 968 px. */
+  .barra,
+  .abas,
+  .palco {
+    padding-inline: max(var(--margem), calc((100% - 968px) / 2));
+  }
+
+  .barra__linha {
+    max-width: none;
+  }
+}
+
+/* ---------- Acompanhamento ---------- */
+.acompanhamento > * {
+  min-width: 0;
+}
+
+.acompanhamento {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--e-24) var(--margem) 0;
+  display: grid;
+  gap: var(--e-32);
+}
+
+.acomp__sobre {
+  color: var(--apoio);
+  margin-bottom: calc(-1 * var(--e-24));
+}
+
+.acomp__titulo {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: var(--t-28);
+  color: var(--azulejo);
+}
+
+.espera__rotulo {
+  font-size: var(--t-16);
+  font-weight: 700;
+  color: var(--apoio);
+}
+
+.espera__valor {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--tinta);
+}
+
+.espera__fila {
+  margin-top: var(--e-8);
+}
+
+.secao__titulo {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: var(--t-20);
+  color: var(--azulejo);
+  margin-bottom: var(--e-12);
+}
+
+/* O trilho: barra de inox com as comandas presas, a sua por último (coisa viva). */
+.trilho__comandas {
+  display: flex;
+  gap: var(--e-8);
+  overflow-x: auto;
+  padding: var(--e-16) 0 var(--e-8);
+  border-top: 6px solid var(--apoio);
+}
+
+.mini-comanda {
+  flex: none;
+  display: grid;
+  gap: 2px;
+  width: 88px;
+  padding: var(--e-8);
+  background: var(--comanda);
+  font-size: var(--t-14);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 83% 100%, 67% 88%, 50% 100%, 33% 88%, 17% 100%, 0 88%);
+  animation: comanda-entra 300ms var(--curva) both;
+}
+
+.mini-comanda--sua {
+  width: 112px;
+  font-weight: 700;
+  border-top: 6px solid var(--mostarda);
+}
+
+@keyframes comanda-entra {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+
+.etapas {
+  display: grid;
+  gap: 0;
+}
+
+.etapa {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: var(--e-12);
+  min-height: 48px;
+  position: relative;
+}
+
+.etapa__marca {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--apoio);
+  background: var(--rejunte);
+  justify-self: center;
+}
+
+.etapa + .etapa::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: -15px;
+  height: 30px;
+  width: 2px;
+  background: var(--linha);
+}
+
+.etapa--feita .etapa__marca {
+  background: var(--azulejo);
+  border-color: var(--azulejo);
+}
+
+.etapa--atual .etapa__marca {
+  width: 22px;
+  height: 22px;
+  background: var(--mostarda);
+  border-color: var(--tinta);
+}
+
+.etapa--atual .etapa__nome {
+  font-weight: 700;
+}
+
+.etapa--futura .etapa__nome {
+  color: var(--apoio);
+}
+
+.etapa__agora {
+  font-size: var(--t-14);
+  font-weight: 700;
+  color: var(--brasa);
+}
+
+.comanda--enviada {
+  padding-bottom: var(--e-32);
+}
+
+.apresentacao {
+  margin-bottom: var(--e-32);
+  padding: var(--e-12) var(--e-16);
+  border: 1px dashed var(--apoio);
+  border-radius: 6px;
+}
+
+.apresentacao__titulo {
+  font-size: var(--t-14);
+  font-weight: 700;
+  color: var(--apoio);
+}
+
+.apresentacao__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .folha {
+    animation: folha-sobe 240ms var(--curva);
+  }
+}
+
+@keyframes folha-sobe {
+  from {
+    transform: translateY(24px);
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-comanda {
+    animation: none;
+  }
+  .botao-principal,
+  .botao-secundario {
+    transition: none;
+  }
+}
