@@ -1,6 +1,7 @@
 # Templates de cardápio · Plano
 
 Dono do produto: o solicitante (agência que apresenta o protótipo ao cliente).
+Estado: ver o [parecer do P1](parecer-P1.md) (R aceitos e abertos).
 Agente responsável por este plano: `product-owner` (mandasTeam). Pacote vigente: [P1 v1](pacote-P1.md).
 
 ## 0. Hipótese (MVP)
@@ -87,6 +88,6 @@ Critérios de aceite: nas specs (`specs/00x-*/spec.md`, ids `US`) e no [pacote P
 
 ## 6. Pronto
 
-- [ ] `npm run check` → testes, tipos e build sem erro
-- [ ] `npm run test:e2e` → jornada completa passando
+- [x] `npm run check` → testes, tipos e build sem erro
+- [x] `npm run test:e2e` → jornada completa passando
 - [ ] URL do GitHub Pages abre o seletor e a jornada roda no celular (390 px)
