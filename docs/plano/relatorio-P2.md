@@ -2,79 +2,81 @@
 
 De: DevOps · Para: PO · Pacote: [pacote-P2.md](pacote-P2.md) · Plano: [00-visao-geral.md](00-visao-geral.md)
 Atende: T8–T14 · R2, R13, R14, R15, R17–R21 · D11–D18
-Branch: `claude/loving-einstein-lt2iod` (sem commit, push nem PR, como pedido pela sessão principal).
+Branch: `claude/loving-einstein-lt2iod` · revisão verificada pelo `qa`: `39e91ae`. A sessão
+principal criou esse commit durante a verificação. O DevOps não fez commit, push nem PR.
 
 ## Resumo
 
-Status do pacote: **parcial**. Nesta execução o DevOps não teve como chamar executores: a sessão
-não oferece ferramenta para iniciar subagentes, e a lista de agentes disponíveis só trazia
-`product-owner` (concluído) e `devops`. Pela ficha do DevOps, ele não implementa nem verifica no
-lugar de um executor. Por isso T10, T11 e T13 ficaram **bloqueadas**, sem arquivo escrito. A T14
-ficou bloqueada pela rede (erro literal abaixo). T8, T9 e T12 estão no checkout sem alteração; as
-saídas abaixo são a conferência prévia do DevOps, não substituem a verificação do `qa` na T13.
+Status do pacote: **parcial**. T8–T12 foram entregues e o `qa` as verificou com sucesso. Na T13,
+cinco dos seis critérios passaram e a **T13.5 falhou** (severidade baixa). Os dois pontos que
+falharam estão em arquivos do PO e do `frontend-autoral`, não nos que o P2 atribuiu a executores.
+A T14 ficou **bloqueada** pela rede.
 
-| T | Status | Quem executou | Observação |
+Na primeira execução, o DevOps não conseguiu chamar executores porque a sessão dele não tinha
+ferramenta de subagente. Quem chamou o `frontend-code` e o `qa` foi a sessão principal, seguindo
+as atribuições do DevOps. As evidências de T10, T11 e T13 abaixo vêm dos envelopes desses
+executores, repassados pela sessão principal. O DevOps reexecutou T10.1, T11.1, T11.5, T11.6 e o
+comando de links na revisão atual (seção "Reconferência do DevOps").
+
+| T | Status | Quem executou (Tipo: entrega) | Verificação |
 |---|---|---|---|
-| T8 | entregue pelo PO, aguarda T13 | `product-owner` (arquivo); conferência prévia: `devops` | sem alteração do DevOps |
-| T9 | entregue pelo PO, aguarda T13 | `product-owner` (arquivo); conferência prévia: `devops` | sem alteração do DevOps |
-| T10 | **bloqueada** | atribuída a `frontend-code`, não chamada | executor indisponível na sessão |
-| T11 | **bloqueada** (também por T10) | atribuída a `frontend-code`, não chamada | executor indisponível na sessão |
-| T12 | entregue pelo PO, aguarda T13 | `product-owner` (arquivo); conferência prévia: `devops` | sem alteração do DevOps |
-| T13 | **bloqueada** (por T10, T11 e executor) | atribuída a `qa`, não chamada | executor indisponível na sessão |
-| T14 | **bloqueada** (rede) | `devops` | proxy recusou `github.io` com 403 |
+| T8 | entregue · verificada | `product-owner` | `qa`, rodada 1: passou |
+| T9 | entregue · verificada | `product-owner` | `qa`, rodada 1: passou |
+| T10 | entregue · verificada | `frontend-code` (envelope `ok`) | `qa`, rodada 1: passou |
+| T11 | entregue · verificada | `frontend-code` (envelope `ok`) | `qa`, rodada 1: passou |
+| T12 | entregue · verificada | `product-owner` | `qa`, rodada 1: passou |
+| T13 | **parcial**: T13.5 falhou | `qa`, rodada 1 de 3 | — |
+| T14 | **bloqueada** (rede) | `devops` | — |
 
-Atribuição escolhida (D17): T10 e T11 → `frontend-code`, que conhece os comandos e as convenções
-de código que o `AGENTS.md` e o `README.md` descrevem; `frontend-autoral` fica de fora porque nenhum
-dos dois arquivos é aparência nem conteúdo de interface. T13 → `qa`, que não escreveu nenhum dos
-arquivos.
+Atribuição (D17): T10 e T11 ficaram com o `frontend-code`, que conhece os comandos e as convenções
+de código descritas nos dois arquivos. Nenhum deles trata de aparência ou de conteúdo de
+interface, por isso não foram ao `frontend-autoral`. A T13 ficou com o `qa`, que não escreveu
+nenhum dos arquivos.
 
 ## Evidência por critério
 
-### T8 · MVP (conferência prévia do DevOps)
-- T8.1 — `grep '^## ' docs/mvp.md`:
-  ```text
-  ## Hipótese
-  ## Métrica e parada
-  ## Jornada crítica
-  ## Corte
-  ## Riscos
-  ```
-- T8.2 — `grep -c '^H1:' docs/plano/00-visao-geral.md` → `0`; `grep -c '^H1:' docs/mvp.md` → `1`.
+### T8 · MVP (`qa`)
+- T8.1: `## Hipótese` · `## Métrica e parada` · `## Jornada crítica` · `## Corte` · `## Riscos`. Passou.
+- T8.2: `0` e `1`. Passou.
 
-### T9 · Processo SDD (conferência prévia do DevOps)
-- T9.1 — `grep '^## ' docs/sdd.md`:
-  ```text
-  ## 1. Mapa da documentação
-  ## 2. Ciclo
-  ## 3. Ids e rastreabilidade
-  ## 4. Como conferir
-  ```
-- T9.2 — comando de rastreabilidade de `docs/sdd.md` §4 → `critérios: 31 · sem teste: 0`.
+### T9 · Processo SDD (`qa`)
+- T9.1: `## 1. Mapa da documentação` · `## 2. Ciclo` · `## 3. Ids e rastreabilidade` · `## 4. Como conferir`. Passou.
+- T9.2: `critérios: 31 · sem teste: 0`. Passou.
 
-### T10 · README
-- T10.1 a T10.6 — sem evidência: `README.md` não foi escrito (`ls README.md` →
-  `ls: cannot access 'README.md': No such file or directory`).
+### T10 · README (`frontend-code`, verificada pelo `qa`)
+- T10.1: `1`. Passou.
+- T10.2: saída vazia. Passou.
+- T10.3: saída vazia. Passou.
+- T10.4: saída vazia. Passou.
+- T10.5: `0` e `0`. Passou.
+- T10.6: em clone limpo no scratchpad do `qa`, `npm ci && npm run check` saiu com código `0` e `41 passed`. Passou.
 
-### T11 · AGENTS.md
-- T11.1 a T11.6 — sem evidência: `AGENTS.md` não foi alterado. Estado atual, para referência:
-  ``grep -nF '`agents/` (ou' AGENTS.md`` →
-  ``30:[`qa-agent`](https://github.com/mandasTeam/qa-agent). Cada um tem a ficha em `agents/` (ou``
-  (T11.1 ainda falharia).
+### T11 · AGENTS.md (`frontend-code`, verificada pelo `qa`)
+- T11.1: `0`. Passou.
+- T11.2: saída vazia. Passou.
+- T11.3: `0`, `0` e `1`. Passou.
+- T11.4: `0` e `1`. Passou.
+- T11.5: `## Agentes` · `## Regras para qualquer agente` · `## Código` · `## Git e PR`, e `1`. Passou.
+- T11.6: a linha 4 cita `T11` e o pacote P2. Passou.
 
-### T12 · Spec 002 (conferência prévia do DevOps)
-- T12.1 — `grep -ci sacola specs/002-pedido-mesa/spec.md` → `1`.
+### T12 · Spec 002 (`qa`)
+- T12.1: `1`. Passou.
 
-### T13 · Verificação da documentação
-- T13.1 a T13.6 — sem evidência do `qa`. Conferência prévia do DevOps, só para orientar a próxima
-  rodada: o comando de links de `docs/sdd.md` §4 dá
-  ```text
-  quebrado: docs/sdd.md ../README.md
-  links quebrados: 1
-  ```
-  O único link quebrado é o `README.md` que a T10 cria.
+### T13 · Verificação da documentação (`qa`, rodada 1, revisão `39e91ae`)
+- T13.1: `links quebrados: 0`. Passou.
+- T13.2: `critérios: 31 · sem teste: 0`. Passou.
+- T13.3: saída vazia. Passou.
+- T13.4: `npm run check` saiu com código `0` (`41 passed`). `npm run test:e2e` saiu com código `0` (`4 passed`, 36.8s, projetos celular-390 e desktop-1440). Passou.
+- T13.5: **falhou** (severidade baixa). Responsável indicado pelo `qa`: `product-owner`.
+  - D1: `specs/002-pedido-mesa/spec.md:44` aponta para `DESIGN.md` e menciona "testes". Pelo mapa (`docs/sdd.md:20`), a spec não deve conter arquivos.
+  - D2: `DESIGN.md:23` e `DESIGN.md:49` descrevem comportamento. Pelo mapa (`docs/sdd.md:24`), comportamento fica nas specs.
+- T13.6: a partir do `README.md`, cada destino fica a 1 link. URL publicada em `README:6`, comando de verificação em `README:24`, plano em `README:32`. Passou.
 
-### T14 · URL publicada
-- T14.1 — **bloqueada pela rede**, sem evidência substituta:
+O `qa` confirmou que o commit `39e91ae`, feito durante a verificação, não toca `src/`, `e2e/` nem
+arquivos de configuração. Ele reexecutou os critérios textuais nessa revisão.
+
+### T14 · URL publicada (`devops`)
+- T14.1: **bloqueada pela rede**. Não há evidência substituta.
   ```text
   $ curl -s -o /dev/null -w '%{http_code}' https://igorseberino.github.io/templates-cardapio/
   000   (código de saída do curl: 56)
@@ -82,19 +84,49 @@ arquivos.
   curl: (56) CONNECT tunnel failed, response 403
   000
   ```
-  O `grep -o '<title>[^<]*'` não teve entrada (mesmo erro 56). Pelo pacote, o PO pede a
-  confirmação ao dono do produto.
+  Pelo pacote, cabe ao PO pedir a confirmação ao dono do produto.
+
+### Reconferência do DevOps (revisão `39e91ae`, árvore limpa)
+- T10.1 `grep -cF 'https://igorseberino.github.io/templates-cardapio/' README.md` → `1`
+- T11.1 ``grep -cF '`agents/` (ou' AGENTS.md`` → `0`
+- T11.5 `grep '^## ' AGENTS.md` → `## Agentes` · `## Regras para qualquer agente` · `## Código` · `## Git e PR`
+- T11.6 `sed -n 4p AGENTS.md` → `Atende: R13, R14, R20 · D12, D13 · T7 do pacote P1 e T11 do [pacote P2](docs/plano/pacote-P2.md).`
+- Comando de links de `docs/sdd.md` §4 → `links quebrados: 0`
 
 ## O que mudou fora do pacote
 
-Nada. O único arquivo criado pelo DevOps é este relatório. Não foram alterados `.agents/`,
-`.claude/`, `.codex/`, `DESIGN.md`, os arquivos do P1 nem o conteúdo do PO (`docs/mvp.md`,
-`docs/sdd.md`, plano, spec 002).
+- Decisões de redação do `frontend-code`, todas dentro de T10 e T11:
+  - Tirou a seção "O que é" do `AGENTS.md`, que agora aponta para o README.
+  - Criou a seção `## Agentes` no `AGENTS.md`.
+  - Tirou a nota "`@playwright/test` fixo em 1.63.0". A versão continua registrada no `package.json`.
+  - Escreveu "Requer Node.js 22" no README, tirado de `.github/workflows/pages.yml`.
+- A sessão principal fez o commit `39e91ae` antes do aceite. Ele inclui a primeira versão deste
+  relatório; esta versão ainda não está commitada.
+- Não foram alterados `.agents/`, `.claude/`, `.codex/`, `DESIGN.md`, os arquivos do P1 nem o
+  conteúdo de T8, T9 e T12.
 
 ## Divergências e perguntas
 
-1. Nenhuma divergência encontrada no conteúdo de T8, T9 e T12 com os critérios do pacote.
-2. Para destravar T10, T11 e T13: a sessão principal precisa chamar `frontend-code` (T10, depois
-   T11) e, depois do handoff dele, `qa` (T13 e reconferência de T8–T12), ou rodar o DevOps num
-   contexto em que ele possa iniciar esses executores. O PO confirma se a atribuição de T10 e T11 ao
-   `frontend-code` está de acordo?
+**Falha de critério:**
+1. A T13.5 falhou por D1 (spec 002:44) e D2 (`DESIGN.md:23`, `:49`). Corrigir D2 exige alterar o
+   `DESIGN.md`, que o "Fora do escopo" do P2 exclui. O PO decide entre três caminhos: ajustar a
+   spec (D1), abrir um pacote para o `frontend-autoral` (D2) ou aceitar como exceção registrada.
+
+**Achados de leitura crítica do `qa`** (nada foi corrigido; o que cada um pede fica para o PO):
+2. A3: o comando de rastreabilidade (`sdd.md:79`, `:82`) conta também comentários de código de produção, não só testes.
+3. A4: `sdd.md:82` usa um bashismo (`${u/./\\.}`) e não roda em `sh`.
+4. A5: o checador de links ignora âncoras.
+5. A6: `sdd.md:62` diz que `T#.k` nasce no plano §5, mas ele só nasce no pacote.
+6. A7: há regras duplicadas entre `sdd.md:74-75` e `AGENTS.md:21`, `:24`, `:37`, `:43-44`.
+7. A8: `AGENTS.md:22-23` copia parte do "Fora do escopo" e essa cópia já está desatualizada.
+8. A9: `mvp.md:37-50` diz "cada pedido do F1", mas não traz R1, R2, R13 e R14.
+9. A10: `mvp.md:15-21` atribui a "medição" à D9, que cobre só métrica e parada.
+10. A11: no plano §2, R13 e R14 não citam a T11 e R2 e R15 não citam a T14. Na linha R14 do pacote, a T11 também não aparece.
+11. A12: o número 31 aparece em três lugares (T9.2, T13.2, plano §6) e desatualiza junto.
+12. A13: o pacote repete R/D com redação própria; a D13 está diferente da do plano.
+13. A14: `README:14` é quase literal da D2.
+14. A15: a revisão do `AGENTS.md` perdeu o pin do Playwright (ver "O que mudou fora do pacote") e o trecho "QR code → `?mesa=N`".
+15. A16 (fora do P2): `src/templates/chapa41/Comanda.tsx:1` ainda diz "comanda (sacola)".
+16. O `qa` sugere pôr `.qa/` no `.gitignore`. Nenhum R pede isso, então não foi aplicado.
+
+**Pergunta:** o PO aprova a atribuição de T10 e T11 ao `frontend-code`?
