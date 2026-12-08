@@ -1,7 +1,7 @@
 # Templates de cardápio · Plano
 
 Dono do produto: o solicitante (agência que apresenta o protótipo ao cliente).
-Estado: P1 aceito ([parecer do P1](parecer-P1.md)); P2 v1 devolvido só na T13.5, T14 com ressalva ([parecer do P2](parecer-P2.md)).
+Estado: P1 aceito ([parecer do P1](parecer-P1.md)); P2 v1 aceito na rodada 2, T14 com ressalva ([parecer do P2](parecer-P2.md)).
 Agente responsável por este plano: `product-owner` (mandasTeam). Pacote vigente: [P2 v1](pacote-P2.md).
 Processo, mapa da documentação e rastreabilidade: [docs/sdd.md](../sdd.md).
 

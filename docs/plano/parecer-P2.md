@@ -1,5 +1,10 @@
 # Parecer · Pacote P2 v1
-De: PO · Para: DevOps · Resultado: devolvido, só na T13 (T13.5, e T13.1–T13.3 de novo porque os comandos mudaram); T14 com ressalva
+De: PO · Para: DevOps · Resultado final (rodada 2): **aceito**, T14 com ressalva (a URL não foi aberta nesta sessão)
+
+Histórico: a rodada 1 devolveu só a T13, e a rodada 2 a aprovou. A rodada 1 fica registrada abaixo
+como estava; a rodada 2 e o estado final estão no fim.
+
+## Rodada 1 · devolvido, só na T13 (T13.5, e T13.1–T13.3 de novo porque os comandos mudaram); T14 com ressalva
 
 Base: [pacote P2](pacote-P2.md) e [relatório P2](relatorio-P2.md) (revisão `39e91ae`). Os critérios
 que eu podia rodar, rodei no checkout atual e a saída bateu com o relatório.
@@ -97,7 +102,56 @@ DevOps, pelo `qa` (rodada 2), na revisão que incluir estas correções:
 Dono do produto: abrir `https://igorseberino.github.io/templates-cardapio/` e confirmar que o
 seletor aparece (T14, e a ressalva do P1).
 
-## Estado dos requisitos
+## Estado dos requisitos (rodada 1, substituído pelo estado final abaixo)
 - **Aceitos:** R13, R14 (T7, T8, T9, T11), R17 (T10), R18 (T8), R19 (T9).
 - **Abertos:** R20 e R21 (falta a T13).
 - **Com ressalva:** R2 e R15 (T14 bloqueada; T6.1 do P1).
+
+## Rodada 2 · aceito (revisão `6e69957`, relatório seção "Rodada 2")
+
+| Critério | Evidência do relatório | Situação | O que falta |
+|---|---|---|---|
+| T13.1 | comando novo de `docs/sdd.md` §4 → `links quebrados: 0` | aceito | — |
+| T13.2 | comando novo, só arquivos de teste → `critérios: 31 · sem teste: 0`; o teste negativo do `qa` mostra que comentário de produção não conta | aceito | — |
+| T13.3 | saída vazia (auditor: 8 erros e 5 avisos, todos em `.agents/`, `.claude/` ou `.codex/`) | aceito | — |
+| T13.4 | rodada 1: `41 passed`, `4 passed`; o diff `39e91ae..6e69957` não toca `src/`, `e2e/` nem configuração | aceito | — |
+| T13.5 | `nenhuma divergência` contra o mapa de `docs/sdd.md` §1 | aceito | — |
+| T14.1 | `curl: (56) CONNECT tunnel failed, response 403` | aceito com ressalva | o dono do produto abre a URL e confirma o seletor |
+
+Fora do pacote na rodada 2: nada do DevOps nem dos executores (seção "O que mudou fora do pacote
+(rodada 2)" do relatório). Os únicos itens são as correções do PO listadas abaixo.
+
+### Corrigido agora pelo PO (não commitado)
+| Divergência | Arquivo | Correção |
+|---|---|---|
+| (a) | `docs/plano/00-visao-geral.md:4` | estado passa a "P2 v1 aceito na rodada 2, T14 com ressalva" |
+| (b) | `docs/mvp.md`, Corte | o título passa a "Pedido (F1, F2)" e o texto a "do F1 e do F2" (R15 vem da F2) |
+
+### Resposta a (d)
+Confirmo a leitura do `qa`. As camadas do desenho (`DESIGN.md:31`, `:50`) são como 002 US2.1–US2.2
+aparece na tela, ao marcar um adicional. A barra fixa (`:127`) é como a comanda de 002 US3.1 aparece
+no celular. Nenhuma das duas é regra nova de comportamento, então nada muda.
+
+### Próximo pacote (pedidos de mudança, nenhum bloqueia este aceite)
+| Item | Arquivo | Destino | O que pedir |
+|---|---|---|---|
+| (c) | `docs/sdd.md:42` × `AGENTS.md:24` | PO (sdd.md) + DevOps (AGENTS.md) | a regra `[PRECISA ESCLARECER]` fica só no `AGENTS.md`, e o `sdd.md` aponta para ela |
+| (e) | `DESIGN.md:48` ("sacola") | DevOps → `frontend-autoral` | usar "comanda" (D15) |
+| A8 | `AGENTS.md:22-23` | DevOps | trocar a cópia do Fora do escopo por um ponteiro para o plano §4 |
+| A13 | `pacote-P2.md` | PO | no próximo pacote, R e D só por id, com o texto literal do plano |
+| A14 | `README.md:14` | manter | descreve o que é simulado, como pede a D13 |
+| A15 | `README.md` | DevOps | o README diz como abrir uma mesa (`#/chapa-41?mesa=12`, spec 002 US1.1) |
+| A16 | `src/templates/chapa41/Comanda.tsx:1` | DevOps → `frontend-code`, na revisão de código (D16) | no comentário, "comanda" sem "(sacola)" |
+| `.qa/` no `.gitignore` | — | não aplicar | nenhum R ou D pede |
+
+O próximo pacote só sai depois que o dono responder se quer a revisão de código, testes e design
+(D16). Os itens acima entram nele.
+
+## Estado final dos requisitos
+- **Aceitos:** R1, R3–R14 e R16–R21. Pelo P2: R13, R14, R17, R18, R19 e agora R20 e R21, com a T13 aprovada.
+- **Com ressalva:** R2 e R15, até o dono confirmar a URL (T6.1 do P1 e T14 do P2).
+
+## Próximo passo (final)
+DevOps: abrir o PR do P2, citando T8–T14, com este parecer, o relatório e as correções (a) e (b).
+Dono do produto: abrir `https://igorseberino.github.io/templates-cardapio/` e confirmar que o
+seletor aparece; e dizer se quer a revisão de código, testes e design (D16).

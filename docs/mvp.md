@@ -34,11 +34,11 @@ tempo de espera.
 
 ## Corte
 
-Cada pedido de produto do F1 e onde ele foi parar. Os pedidos de processo (R13 `AGENTS.md`,
+Cada pedido de produto do F1 e do F2 e onde ele foi parar. Os pedidos de processo (R13 `AGENTS.md`,
 R14 mandasTeam, SDD e MVP) não entram na hipótese: estão em [docs/sdd.md](sdd.md). O motivo de cada item fora do MVP está no "Fora do escopo"
 do plano ([§4](plano/00-visao-geral.md#4-fora-do-escopo)); aqui não se repete.
 
-| Pedido (F1) | Destino | R |
+| Pedido (F1, F2) | Destino | R |
 |---|---|---|
 | Protótipo apresentável ao cliente | MVP | R1 |
 | Hospedado (GitHub Pages) | MVP: a apresentação abre pela URL | R2, R15 |
