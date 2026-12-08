@@ -41,7 +41,7 @@ Teste independente: montar um pedido com dois itens e enviar.
 - Adicional: nome, preço, tempo extra de preparo (min).
 - Item do pedido: item, adicionais escolhidos, quantidade, observação.
 - Pedido: número, mesa, itens, total, hora de envio.
-- Comanda: os itens do pedido antes do envio, com o total (a seção "11.4 Comanda (sacola)" do [`DESIGN.md`](../../DESIGN.md) também a chama de "sacola"; na tela e nos testes o termo é "comanda", D15).
+- Comanda: os itens do pedido antes do envio, com o total. É o termo do produto; "sacola" é sinônimo e não se usa (D15).
 
 ## Sucesso
 - Um cliente monta e envia um lanche personalizado em até 6 toques a partir do cardápio.

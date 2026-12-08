@@ -1,7 +1,7 @@
 # Templates de cardápio · Plano
 
 Dono do produto: o solicitante (agência que apresenta o protótipo ao cliente).
-Estado: P1 aceito ([parecer do P1](parecer-P1.md)); P2 v1 emitido.
+Estado: P1 aceito ([parecer do P1](parecer-P1.md)); P2 v1 devolvido só na T13.5, T14 com ressalva ([parecer do P2](parecer-P2.md)).
 Agente responsável por este plano: `product-owner` (mandasTeam). Pacote vigente: [P2 v1](pacote-P2.md).
 Processo, mapa da documentação e rastreabilidade: [docs/sdd.md](../sdd.md).
 
@@ -22,7 +22,7 @@ Hipótese H1, métrica, parada, jornada crítica, corte e riscos: [docs/mvp.md](
 | R | Trecho literal (fonte) | Onde é atendido |
 |---|---|---|
 | R1 | "protótipo apresentável ao cliente de um cardápio digital" (F1) | T2 · T3 · T4 · T5 |
-| R2 | "que será hospedado" (F1) | T6 |
+| R2 | "que será hospedado" (F1) | T6 · T14 |
 | R3 | "opção de escolher entre três templates de cardápio para visualização" (F1) | T2 · spec 001 |
 | R4 | "vamos nos preocupar apenas com o primeiro por enquanto" (F1) | T2 (US1.3) · Fora do escopo |
 | R5 | "O template será de uma hamburgueria fictícia" (F1) | T1 · T3 |
@@ -33,9 +33,9 @@ Hipótese H1, métrica, parada, jornada crítica, corte e riscos: [docs/mvp.md](
 | R10 | "tempo médio de espera (cada item já tem programado quanto tempo leva mais ou menos, o que vai somando no tempo de espera global do restaurante, informando à cada cliente o tempo de espera real do seu pedido)" (F1) | T4 · spec 003 US2 |
 | R11 | "resposta real do estado do pedido (enviado, preparando, etc..)" (F1) | T4 · spec 003 US3 |
 | R12 | "No protótipo tudo isso fica simulado, apenas para visualização" (F1) | D2 · T4 |
-| R13 | "Crie um AGENTS.md, pois utilizarei também o Codex" (F1) | T7 |
-| R14 | "Utilize https://github.com/mandasTeam/product-owner para iniciar, documentar e orquestrar o projeto com o restante dos agentes do mandasteam, utilizando SDD e o MVP do produto" (F1) + repositórios `frontend-autoral`, `devops-agent`, `qa-agent`, `frontend-code` (F2) | este plano · `specs/` · T7 · T8 · T9 |
-| R15 | Hospedagem: "GitHub Pages" (F2) | T6 |
+| R13 | "Crie um AGENTS.md, pois utilizarei também o Codex" (F1) | T7 · T11 |
+| R14 | "Utilize https://github.com/mandasTeam/product-owner para iniciar, documentar e orquestrar o projeto com o restante dos agentes do mandasteam, utilizando SDD e o MVP do produto" (F1) + repositórios `frontend-autoral`, `devops-agent`, `qa-agent`, `frontend-code` (F2) | este plano · `specs/` · T7 · T8 · T9 · T11 |
+| R15 | Hospedagem: "GitHub Pages" (F2) | T6 · T14 |
 | R16 | Contexto do pedido: "Mesa (QR code)" (F2) | T3 (US1.4) · D4 |
 | R17 | "Não tem sequer um README." (F3) | T10 · D13 |
 | R18 | "Cade o documento de MVP?" (F3) | T8 · D11 |
@@ -55,7 +55,7 @@ Hipótese H1, métrica, parada, jornada crítica, corte e riscos: [docs/mvp.md](
 | D6 | Etapas do pedido: Enviado → Confirmado pela cozinha → Preparando → Pronto → Entregue na mesa | agente | R11 cita "enviado, preparando, etc." | — |
 | D7 | Templates 2 e 3 aparecem no seletor como "em breve", não clicáveis | agente | R3 pede a escolha entre três; R4 limita a construção ao primeiro | esconder os dois |
 | D8 | Nome, cardápio, preços e tempos de preparo são fictícios e ficam num único arquivo de dados do template | agente | R5; o cliente real troca só esse arquivo | — |
-| D9 | Métrica e parada da H1 | agente | o solicitante não deu métrica; é barata de reverter | — |
+| D9 | Métrica, medição e parada da H1 (em [docs/mvp.md](../mvp.md)) | agente | o solicitante não deu métrica; é barata de reverter | — |
 | D10 | Direção de arte própria do template no `DESIGN.md`, feita pelo `frontend-autoral` | agente | R1 "apresentável"; o fluxo do mandasTeam põe a aparência com o `frontend-autoral` | — |
 | D11 | O MVP mora em `docs/mvp.md`, escrito pelo `product-owner`; a hipótese sai do §0 deste plano, que passa a apontar para lá | agente | R18; fonte única: hipótese em dois lugares diverge | manter no §0 e copiar para o documento |
 | D12 | O processo SDD mora em `docs/sdd.md`, escrito pelo `product-owner`: ciclo, mapa da documentação, ids e rastreabilidade, comandos de conferência. As seções "Onde mora cada decisão" e "Fluxo de trabalho" do `AGENTS.md` passam a apontar para lá | agente | R19; o `AGENTS.md` e o documento novo diriam a mesma coisa | arquivo de "constituição" separado; manter o fluxo nos dois |
@@ -113,5 +113,5 @@ Critérios de aceite: nas specs (`specs/00x-*/spec.md`, ids `US`) e nos pacotes 
 - [x] `npm run check` → testes, tipos e build sem erro
 - [x] `npm run test:e2e` → jornada completa passando
 - [ ] URL do GitHub Pages abre o seletor e a jornada roda no celular (390 px) — T14
-- [ ] Comando de rastreabilidade de `docs/sdd.md` §4 → `critérios: 31 · sem teste: 0` — T13
+- [ ] Comando de rastreabilidade de `docs/sdd.md` §4 → última linha termina em `sem teste: 0` — T13
 - [ ] Comando de links de `docs/sdd.md` §4 → `links quebrados: 0` — T13
