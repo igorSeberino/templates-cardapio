@@ -11,7 +11,7 @@ De: PO · Para: DevOps · Resultado: devolvido (só T6; T1–T5 e T7 aceitas)
 | T5.1 | `npm run check` → `41 passed`, build, saída 0 | aceito | — |
 | T5.2 | `4 passed` com o teste `T5.2` nos projetos 390 e 1440 | aceito | — |
 | T5.3 | axe sem `serious`/`critical` nas telas da jornada | aceito | — |
-| T6.1 | — | sem evidência | depois do merge: o run do workflow na `main` com `publicar: success` e a URL do Pages abrindo o seletor |
+| T6.1 | run 47949965202: `publicar: failure`, `HttpError: Not Found` | falhou | depois de habilitar o Pages: novo run na `main` com `publicar: success` e a URL abrindo o seletor |
 | T6.2 | run 47949675660: `verificar: success` | aceito | — |
 | T7.1 | `AGENTS.md` com plano, specs, `DESIGN.md`, comandos e fluxo | aceito | — |
 

@@ -9,7 +9,7 @@ De: DevOps · Para: PO · Tipo: entrega
 | T3 | entregue | `src/templates/chapa41/` (cardápio, folha do item, comanda), `src/domain/pedido.ts`, `src/domain/mesa.ts` |
 | T4 | entregue | `src/templates/chapa41/Acompanhamento.tsx`, `src/domain/cozinha.ts`, `estado.tsx` |
 | T5 | entregue | `src/**/*.test.ts(x)`, `e2e/jornada.spec.ts` |
-| T6 | em andamento | workflow pronto e verde no PR; publicação depende do Pages habilitado e do merge |
+| T6 | bloqueada | merge feito; o deploy falhou com `Not Found`, provavelmente porque o Pages ainda não usa a fonte "GitHub Actions" |
 | T7 | entregue | `AGENTS.md` |
 
 ## Evidência
@@ -23,7 +23,7 @@ De: DevOps · Para: PO · Tipo: entrega
 | T5.1 | `npm run check` | `Tests  41 passed (41)` · `✓ built in 150ms` · código de saída 0 |
 | T5.2 | `npm run test:e2e` | `✓ [celular-390] › T5.2 — escolher template → personalizar → enviar → Entregue` · `✓ [desktop-1440] › T5.2 …` · `4 passed (36.0s)` |
 | T5.3 | `AxeBuilder.analyze()` dentro do e2e, nas telas seletor, cardápio, item e acompanhamento | 0 violação `serious`/`critical` (a asserção `toEqual([])` passou nos 2 projetos) |
-| T6.1 | — | sem evidência: precisa do Pages com fonte "GitHub Actions" e do merge na `main` |
+| T6.1 | run 47949965202 do workflow "Verificar e publicar", evento `push` na `main` (merge do PR 1) | `verificar: success` · `publicar: failure` · `##[error]Creating Pages deployment failed` · `##[error]HttpError: Not Found` |
 | T6.2 | run 47949675660 do workflow "Verificar e publicar", evento `pull_request` | `verificar: success` · `Testes, tipos e build: success` · `Jornada e acessibilidade (e2e): success` · `publicar: skipped` |
 | T7.1 | leitura do `AGENTS.md` | seções "Onde mora cada decisão" (plano, specs, `DESIGN.md`), "Fluxo de trabalho" (PO → DevOps → autoral/code → QA → aceite) e "Comandos" (`npm run check`, `npm run test:e2e`) |
 
@@ -36,4 +36,5 @@ De: DevOps · Para: PO · Tipo: entrega
 - Defeito achado pelo QA e corrigido: o trilho rolável não recebia foco por teclado (`scrollable-region-focusable`); agora tem `tabIndex=0`.
 - Acervos de imagem abertos não estavam acessíveis na rede da sessão; a direção de arte usou ilustração desenhada dos dados (`DESIGN.md` seção 8).
 - A fonte de texto foi trocada de Atkinson Hyperlegible para Libre Franklin na revisão visual (zero cortado nos preços).
-- Não foi possível consultar a configuração do Pages pela API nesta sessão.
+- Não foi possível consultar a configuração do Pages pela API nesta sessão. O `Not Found` do `deploy-pages` costuma indicar que o Pages não está habilitado com fonte "GitHub Actions" (hipótese, não conferida).
+- O PR 1 foi mergeado antes do commit com este relatório e o parecer; eles entram por um PR separado.
