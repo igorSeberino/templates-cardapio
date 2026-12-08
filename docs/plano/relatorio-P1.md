@@ -9,7 +9,7 @@ De: DevOps · Para: PO · Tipo: entrega
 | T3 | entregue | `src/templates/chapa41/` (cardápio, folha do item, comanda), `src/domain/pedido.ts`, `src/domain/mesa.ts` |
 | T4 | entregue | `src/templates/chapa41/Acompanhamento.tsx`, `src/domain/cozinha.ts`, `estado.tsx` |
 | T5 | entregue | `src/**/*.test.ts(x)`, `e2e/jornada.spec.ts` |
-| T6 | bloqueada | merge feito; o deploy falhou com `Not Found`, provavelmente porque o Pages ainda não usa a fonte "GitHub Actions" |
+| T6 | entregue | run 47950575813 publicou a `main`; abrir a URL não foi possível pela rede desta sessão |
 | T7 | entregue | `AGENTS.md` |
 
 ## Evidência
@@ -23,7 +23,7 @@ De: DevOps · Para: PO · Tipo: entrega
 | T5.1 | `npm run check` | `Tests  41 passed (41)` · `✓ built in 150ms` · código de saída 0 |
 | T5.2 | `npm run test:e2e` | `✓ [celular-390] › T5.2 — escolher template → personalizar → enviar → Entregue` · `✓ [desktop-1440] › T5.2 …` · `4 passed (36.0s)` |
 | T5.3 | `AxeBuilder.analyze()` dentro do e2e, nas telas seletor, cardápio, item e acompanhamento | 0 violação `serious`/`critical` (a asserção `toEqual([])` passou nos 2 projetos) |
-| T6.1 | run 47949965202 do workflow "Verificar e publicar", evento `push` na `main` (merge do PR 1) | `verificar: success` · `publicar: failure` · `##[error]Creating Pages deployment failed` · `##[error]HttpError: Not Found` |
+| T6.1 | run 47949965202 do workflow "Verificar e publicar", evento `push` na `main` (merge do PR 1) | `verificar: success` · `publicar: failure` · `##[error]Creating Pages deployment failed` · `##[error]HttpError: Not Found` · depois de habilitar o Pages, run 47950575813 (merge do PR 2): `verificar: success` · `publicar: success` · URL do deploy `https://igorseberino.github.io/templates-cardapio/` |
 | T6.2 | run 47949675660 do workflow "Verificar e publicar", evento `pull_request` | `verificar: success` · `Testes, tipos e build: success` · `Jornada e acessibilidade (e2e): success` · `publicar: skipped` |
 | T7.1 | leitura do `AGENTS.md` | seções "Onde mora cada decisão" (plano, specs, `DESIGN.md`), "Fluxo de trabalho" (PO → DevOps → autoral/code → QA → aceite) e "Comandos" (`npm run check`, `npm run test:e2e`) |
 

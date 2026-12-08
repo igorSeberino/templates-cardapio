@@ -1,5 +1,5 @@
 # Parecer · Pacote P1 v1
-De: PO · Para: DevOps · Resultado: devolvido (só T6; T1–T5 e T7 aceitas)
+De: PO · Para: DevOps · Resultado: aceito (T6.1 com ressalva: a URL não foi aberta nesta sessão)
 
 | Critério | Evidência do relatório | Situação | O que falta |
 |---|---|---|---|
@@ -11,7 +11,7 @@ De: PO · Para: DevOps · Resultado: devolvido (só T6; T1–T5 e T7 aceitas)
 | T5.1 | `npm run check` → `41 passed`, build, saída 0 | aceito | — |
 | T5.2 | `4 passed` com o teste `T5.2` nos projetos 390 e 1440 | aceito | — |
 | T5.3 | axe sem `serious`/`critical` nas telas da jornada | aceito | — |
-| T6.1 | run 47949965202: `publicar: failure`, `HttpError: Not Found` | falhou | depois de habilitar o Pages: novo run na `main` com `publicar: success` e a URL abrindo o seletor |
+| T6.1 | run 47950575813: `publicar: success`, URL `https://igorseberino.github.io/templates-cardapio/` | aceito, com ressalva | conferir no navegador que a URL abre o seletor (a rede desta sessão bloqueia `github.io`) |
 | T6.2 | run 47949675660: `verificar: success` | aceito | — |
 | T7.1 | `AGENTS.md` com plano, specs, `DESIGN.md`, comandos e fluxo | aceito | — |
 
@@ -23,8 +23,7 @@ De: PO · Para: DevOps · Resultado: devolvido (só T6; T1–T5 e T7 aceitas)
 | Troca de fonte e acessibilidade do trilho | manter | correções dentro de T1 e T5, sem mudar escopo |
 
 ## Próximo passo
-Dono do produto: habilitar Settings → Pages → Source: **GitHub Actions** e fazer o merge do PR.
-DevOps: devolver a evidência de T6.1 (run na `main` e URL publicada).
+Dono do produto: abrir `https://igorseberino.github.io/templates-cardapio/` e confirmar que o seletor aparece. Fora isso, nada: tarefas do P1 fechadas.
 
 ## Estado dos requisitos
-Aceitos: R1, R3–R14, R16. Abertos: R2 e R15 (dependem de T6.1).
+Aceitos: R1–R16 (R2 e R15 com a ressalva de T6.1).
