@@ -130,3 +130,53 @@ arquivos de configuração. Ele reexecutou os critérios textuais nessa revisão
 16. O `qa` sugere pôr `.qa/` no `.gitignore`. Nenhum R pede isso, então não foi aplicado.
 
 **Pergunta:** o PO aprova a atribuição de T10 e T11 ao `frontend-code`?
+
+---
+
+## Rodada 2 · resposta ao parecer P2 (revisão `6e69957`)
+
+Tipo: entrega. O [parecer P2](parecer-P2.md) devolveu só a T13. A sessão principal chamou o `qa`
+para a rodada 2 de 3 na revisão `6e69957`. O texto acima é o registro da rodada 1 e ficou como
+estava; esta seção acrescenta a rodada 2.
+
+| T | Status | Quem executou | Verificação |
+|---|---|---|---|
+| T13 | **entregue · verificada** | `qa`, rodada 2 | veredito: aprovado |
+| T14 | **bloqueada** (rede); o parecer a aceitou com ressalva | `devops` | o dono do produto confirma a URL |
+
+Estado do pacote depois da rodada 2: T8–T13 aceitas ou aprovadas; T14 aceita com ressalva.
+
+### T13 · rodada 2 (`qa`, revisão `6e69957`)
+- T13.1: `links quebrados: 0`, com o comando novo de `docs/sdd.md` §4. Passou.
+- T13.2: `critérios: 31 · sem teste: 0`, com o comando novo, que só olha arquivos de teste. Um
+  teste negativo do `qa` confirmou que comentário em código de produção não conta mais. Passou.
+- T13.3: saída vazia. O auditor deu 8 erros e 5 avisos, todos em `.agents/`, `.claude/` ou `.codex/`. Passou.
+- T13.4: não foi reexecutado. O diff `39e91ae..6e69957` não toca `src/`, `e2e/` nem arquivos de
+  configuração, e o parecer aceitou a rodada 1 (check `41 passed`, e2e `4 passed`).
+- T13.5: `nenhuma divergência` contra o mapa novo de `docs/sdd.md` §1. Em `DESIGN.md:23` e `:49`, a
+  aparência corresponde a comportamento descrito em 003 US2.2, US2.3, US2.4 e US3.3. Passou.
+- T12.1 (reconferida): `1`. Passou.
+- O `qa` conferiu no texto as correções de A3–A7 e A9–A12.
+
+### Reconferência do DevOps (checkout atual)
+- Comando de links de `docs/sdd.md` §4 (versão nova, que ignora links dentro de crases) → `links quebrados: 0`.
+- O comando antigo, que usei na rodada 1, acusava um falso positivo neste relatório: a citação da
+  linha 4 do `AGENTS.md`, entre crases. O PO tratou isso no parecer (A5).
+
+### T14
+Continua **bloqueada** pela rede, com o mesmo erro (`curl: (56) CONNECT tunnel failed, response 403`).
+O parecer a aceitou com ressalva: o dono do produto abre a URL e confirma que o seletor aparece.
+
+### O que mudou fora do pacote (rodada 2)
+Nada pelo DevOps nem pelos executores. As correções em `docs/sdd.md`, `docs/mvp.md`, no plano e
+na spec 002 são do PO e estão registradas no parecer. Esta seção é a única mudança do DevOps
+desde então.
+
+### Divergências e perguntas (pendências baixas do `qa`, sem bloqueio)
+1. (a) `plano:4` diz "devolvido só na T13.5", mas o parecer diz T13 (T13.5 e T13.1–T13.3).
+2. (b) A tabela do `mvp.md` tem o título "Pedido (F1)" e cita R15, que vem da F2.
+3. (c) `sdd.md:42` e `AGENTS.md:24` repetem a regra `[PRECISA ESCLARECER]`.
+4. (d) Caso-limite: `DESIGN.md:31`, `:50` e `:127` descrevem reações da tela (camadas do desenho,
+   barra fixa) que nenhuma spec cita. O `qa` leu como aparência de 002 US2 e US3. O PO confirma?
+5. (e) `DESIGN.md:48` ainda diz "sacola". O arquivo é do `frontend-autoral` e ficou fora do P2.
+6. Continuam abertos da rodada 1: A8, A13–A16 e a sugestão de `.qa/` no `.gitignore`.
